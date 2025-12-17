@@ -1,0 +1,1076 @@
+/**
+ * ============================================================
+ * e-FASUM Sidoarjo - Custom Stylesheet
+ * ============================================================
+ * 
+ * TABLE OF CONTENTS:
+ * 
+ * 1. ROOT VARIABLES
+ * 2. GLOBAL RESET
+ * 3. LAYOUT
+ *    3.1 Navbar
+ *    3.2 Main Container
+ *    3.3 Sidebar
+ * 4. COMPONENTS
+ *    4.1 Statistics Cards
+ *    4.2 Filter Checkboxes
+ *    4.3 Button Lapor
+ *    4.4 Badge Tingkat
+ * 5. MAP
+ *    5.1 Map Wrapper
+ *    5.2 Leaflet Controls
+ *    5.3 Choropleth & Tooltip
+ * 6. POPUP
+ *    6.1 Popup Base
+ *    6.2 Popup Arsip
+ * 7. MODAL
+ *    7.1 Modal Base
+ *    7.2 Modal Detail
+ * 8. LEGEND
+ * 9. TOAST
+ * 10. UTILITIES
+ *    10.1 Loading Overlay
+ *    10.2 Placeholder
+ *    10.3 Animations
+ *    10.4 Scrollbar
+ * 11. RESPONSIVE
+ *    11.1 Tablet (max-width: 991.98px)
+ *    11.2 Mobile (max-width: 575.98px)
+ * 
+ * ============================================================
+ */
+
+/* ============================================================
+   1. ROOT VARIABLES
+   ============================================================ */
+:root {
+    /* Colors */
+    --primary-color: #0d6efd;
+    --danger-color: #dc3545;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --dark-color: #1a252f;
+    --light-color: #f8f9fa;
+    
+    /* Dimensions */
+    --sidebar-width: 320px;
+    --navbar-height: 56px;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.15);
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* ============================================================
+   2. GLOBAL RESET
+   ============================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    background-color: var(--light-color);
+}
+
+/* ============================================================
+   3. LAYOUT
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   3.1 Navbar
+   ------------------------------------------------------------ */
+.navbar {
+    height: var(--navbar-height);
+    z-index: 1050;
+}
+
+.navbar-brand {
+    font-size: 1.1rem;
+}
+
+/* ------------------------------------------------------------
+   3.2 Main Container
+   ------------------------------------------------------------ */
+.main-container {
+    display: flex;
+    height: calc(100vh - var(--navbar-height));
+    position: relative;
+}
+
+/* ------------------------------------------------------------
+   3.3 Sidebar
+   ------------------------------------------------------------ */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100%;
+    background: #ffffff;
+    border-right: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 1000;
+    transition: transform var(--transition-normal);
+}
+
+.sidebar-section {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-section:last-child {
+    border-bottom: none;
+}
+
+.sidebar-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Sidebar Toggle (Mobile) */
+.sidebar-toggle {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 60px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    z-index: 1001;
+}
+
+.sidebar-toggle:hover {
+    background: #0b5ed7;
+}
+
+.sidebar-toggle i {
+    transition: transform var(--transition-normal);
+}
+
+.sidebar.collapsed .sidebar-toggle i {
+    transform: rotate(180deg);
+}
+
+/* ============================================================
+   4. COMPONENTS
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   4.1 Statistics Cards
+   ------------------------------------------------------------ */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: var(--radius-lg);
+    padding: 12px 8px;
+    text-align: center;
+    color: #111827;
+    transition: all var(--transition-fast);
+}
+
+.stat-card:hover {
+    border-color: #111827;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #111827;
+}
+
+.stat-label {
+    font-size: 0.65rem;
+    margin-top: 4px;
+    color: #000000;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-arsip {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    color: #495057;
+}
+
+.stat-arsip .stat-number {
+    color: #6c757d;
+}
+
+/* ------------------------------------------------------------
+   4.2 Filter Checkboxes
+   ------------------------------------------------------------ */
+.form-check {
+    margin-bottom: 8px;
+}
+
+.form-check-label {
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+#filterArsip + label {
+    color: #6c757d;
+}
+
+#filterArsip:checked + label {
+    color: #495057;
+}
+
+/* ------------------------------------------------------------
+   4.3 Button Lapor
+   ------------------------------------------------------------ */
+.btn-lapor {
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.btn-lapor:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}
+
+/* ------------------------------------------------------------
+   4.4 Badge Tingkat
+   ------------------------------------------------------------ */
+.badge-tingkat {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.badge-tingkat.ringan {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge-tingkat.sedang {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.badge-tingkat.berat {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ============================================================
+   5. MAP
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   5.1 Map Wrapper
+   ------------------------------------------------------------ */
+.map-wrapper {
+    flex: 1;
+    position: relative;
+    height: 100%;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ------------------------------------------------------------
+   5.2 Leaflet Controls
+   ------------------------------------------------------------ */
+.leaflet-control-zoom,
+.leaflet-control-locate,
+.leaflet-control-reset {
+    border: none !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.leaflet-control-zoom a,
+.leaflet-control-locate a,
+.leaflet-control-reset .map-btn {
+    border: none !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    margin-bottom: 6px !important;
+    background: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #111827 !important;
+    font-size: 18px;
+}
+
+.leaflet-control-zoom a:hover,
+.leaflet-control-locate a:hover,
+.leaflet-control-reset .map-btn:hover {
+    background: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+.leaflet-control-locate a i,
+.leaflet-control-reset .map-btn i {
+    font-size: 18px;
+}
+
+/* Remove Leaflet Focus Outline */
+.leaflet-container,
+.leaflet-container:focus,
+.leaflet-interactive:focus,
+.leaflet-marker-icon:focus,
+.leaflet-marker-shadow:focus {
+    outline: none !important;
+}
+
+/* ------------------------------------------------------------
+   5.3 Choropleth & Tooltip
+   ------------------------------------------------------------ */
+.leaflet-tooltip.kecamatan-tooltip {
+    pointer-events: none;
+}
+
+.kecamatan-tooltip {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    box-shadow: var(--shadow-md);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.kecamatan-tooltip strong {
+    font-size: 14px;
+    color: var(--dark-color);
+}
+
+.kecamatan-tooltip hr {
+    margin: 5px 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+.leaflet-tooltip.kecamatan-label {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1f2933;
+    text-shadow: 0 0 3px rgba(255,255,255,0.9);
+    pointer-events: none;
+}
+
+/* ============================================================
+   6. POPUP
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   6.1 Popup Base
+   ------------------------------------------------------------ */
+.leaflet-popup-content-wrapper {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 0;
+    overflow: hidden;
+}
+
+.leaflet-popup-content {
+    margin: 0;
+    min-width: 280px;
+    max-width: 320px;
+}
+
+.popup-container {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.popup-header {
+    padding: 12px 15px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.popup-header.status-belum {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.popup-header.status-sudah {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.popup-header i {
+    font-size: 1.2rem;
+}
+
+.popup-header-text {
+    flex: 1;
+}
+
+.popup-header-text h6 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.popup-header-text small {
+    opacity: 0.9;
+    font-size: 0.75rem;
+}
+
+.popup-body {
+    padding: 12px 15px;
+}
+
+.popup-image {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.popup-image:hover {
+    opacity: 0.9;
+}
+
+.popup-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+}
+
+.popup-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.popup-info-row i {
+    color: #6c757d;
+    width: 16px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.popup-info-row span {
+    color: #333;
+    line-height: 1.4;
+}
+
+.popup-description {
+    color: #555;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.popup-footer {
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border-top: 1px solid #eee;
+}
+
+.popup-btn-detail {
+    width: 100%;
+    padding: 8px;
+    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+}
+
+/* ------------------------------------------------------------
+   6.2 Popup Arsip
+   ------------------------------------------------------------ */
+.marker-arsip {
+    filter: grayscale(100%) !important;
+}
+
+.popup-arsip {
+    opacity: 0.85;
+}
+
+.popup-container-arsip {
+    background: #f8f9fa;
+}
+
+.status-arsip {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%) !important;
+}
+
+.popup-image-arsip {
+    filter: grayscale(50%);
+    opacity: 0.8;
+}
+
+.popup-arsip-info {
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* ============================================================
+   7. MODAL
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   7.1 Modal Base
+   ------------------------------------------------------------ */
+.modal-header {
+    border-bottom: none;
+}
+
+.modal-header.bg-danger {
+    background: var(--danger-color) !important;
+}
+
+.modal-footer {
+    border-top: 1px solid #eee;
+}
+
+#miniMap {
+    border: 2px solid #dee2e6;
+    border-radius: var(--radius-md);
+}
+
+#previewFoto img {
+    max-width: 100%;
+    max-height: 150px;
+    border-radius: var(--radius-md);
+    margin-top: 10px;
+}
+
+/* ------------------------------------------------------------
+   7.2 Modal Detail
+   ------------------------------------------------------------ */
+.detail-section {
+    margin-bottom: 20px;
+}
+
+.detail-section-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #eee;
+}
+
+.detail-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.detail-image-container {
+    text-align: center;
+}
+
+.detail-image-container img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.detail-image-container img:hover {
+    transform: scale(1.02);
+}
+
+.detail-image-container p {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+.detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.detail-info-item {
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: var(--radius-md);
+}
+
+.detail-info-item label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.detail-info-item span {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.detail-description {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    line-height: 1.6;
+    color: #333;
+}
+
+.detail-image-arsip img {
+    filter: grayscale(30%);
+    opacity: 0.85;
+}
+
+/* ============================================================
+   8. LEGEND
+   ============================================================ */
+.legend-control {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+}
+
+.legend-toggle {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: white;
+    color: #495057;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.legend-toggle:hover {
+    background: #f8f9fa;
+    color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.legend-toggle.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.legend-dropdown {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    width: 220px;
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transform-origin: top right;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.legend-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.legend-header {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+    color: rgb(0, 0, 0);
+    padding: 12px 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+}
+
+.legend-body {
+    padding: 15px;
+}
+
+.legend-body hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 12px 0;
+}
+
+.legend-group {
+    margin-bottom: 5px;
+}
+
+.legend-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.legend-group .form-check {
+    margin-bottom: 6px;
+    padding-left: 1.5rem;
+}
+
+.legend-group .form-check-input {
+    margin-top: 0.2rem;
+    cursor: pointer;
+}
+
+.legend-group .form-check-label {
+    font-size: 0.8rem;
+    color: #495057;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color var(--transition-fast);
+}
+
+.legend-group .form-check-label:hover {
+    color: var(--primary-color);
+}
+
+.legend-group .form-check-label i {
+    color: #6c757d;
+    font-size: 0.85rem;
+    transition: color var(--transition-fast);
+}
+
+.legend-group .form-check-input:checked + .form-check-label {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.legend-group .form-check-input:checked + .form-check-label i {
+    color: var(--primary-color);
+}
+
+.legend-group .form-check-input[type="radio"]:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.legend-group .form-check-input[type="checkbox"]:checked {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+/* ============================================================
+   9. TOAST
+   ============================================================ */
+.toast {
+    border: none;
+    box-shadow: var(--shadow-md);
+}
+
+.toast-header {
+    background: var(--primary-color);
+    color: white;
+}
+
+.toast-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+#toastStackContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 350px;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* ============================================================
+   10. UTILITIES
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   10.1 Loading Overlay
+   ------------------------------------------------------------ */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.loading-overlay .spinner-border {
+    width: 50px;
+    height: 50px;
+}
+
+/* ------------------------------------------------------------
+   10.2 Placeholder
+   ------------------------------------------------------------ */
+.no-image-placeholder {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px dashed #dee2e6;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    transition: all var(--transition-normal);
+}
+
+.no-image-placeholder:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    border-color: #adb5bd;
+}
+
+.no-image-placeholder i {
+    font-size: 3rem;
+    opacity: 0.3;
+    margin-bottom: 10px;
+}
+
+.no-image-placeholder strong {
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.no-image-placeholder small {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* ------------------------------------------------------------
+   10.3 Animations
+   ------------------------------------------------------------ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.fade-in {
+    animation: fadeIn var(--transition-normal);
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ------------------------------------------------------------
+   10.4 Scrollbar
+   ------------------------------------------------------------ */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* ============================================================
+   11. RESPONSIVE
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   11.1 Tablet (max-width: 991.98px)
+   ------------------------------------------------------------ */
+@media (max-width: 991.98px) {
+    .sidebar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        transform: translateX(0);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+    
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+    }
+    
+    .stat-number {
+        font-size: 1.3rem;
+    }
+    
+    .stat-label {
+        margin-top: 0;
+    }
+}
+
+/* ------------------------------------------------------------
+   11.2 Mobile (max-width: 575.98px)
+   ------------------------------------------------------------ */
+@media (max-width: 575.98px) {
+    :root {
+        --sidebar-width: 280px;
+    }
+    
+    .navbar-brand span {
+        font-size: 0.95rem;
+    }
+    
+    .modal-dialog {
+        margin: 10px;
+    }
+    
+    .detail-images {
+        grid-template-columns: 1fr;
+    }
+    
+    .detail-info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .popup-container {
+        min-width: 250px;
+    }
+    
+    .legend-control {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .legend-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .legend-dropdown {
+        width: 200px;
+        top: 50px;
+    }
+    
+    #toastStackContainer {
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+}
