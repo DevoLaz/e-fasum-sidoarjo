@@ -81,9 +81,11 @@ try {
             </a>
             
             <!-- Navbar Toggle (Mobile) -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false">
+    <span class="navbar-toggler-icon">
+        <span></span>
+    </span>
+</button>
             
             <!-- Navbar Menu -->
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -164,34 +166,34 @@ try {
         </div>
     </div>
 </main>
-        <!-- SIDEBAR -->
-        <aside class="sidebar" id="sidebar">
-            <!-- Toggle Button (Mobile) -->
-            <button class="sidebar-toggle d-lg-none" id="sidebarToggle">
-                <i class="bi bi-chevron-left"></i>
-            </button>
-            
-            <!-- Statistik -->
-            <div class="sidebar-section">
-                <h6 class="sidebar-title">
-                    <i class="bi bi-bar-chart me-2"></i>Statistik
-                </h6>
-                <div class="stats-container">
-                    <div class="stat-card stat-total">
-                        <div class="stat-number"><?= $total ?></div>
-                        <div class="stat-label">Total Laporan</div>
-                    </div>
-                    <div class="stat-card stat-pending">
-                        <div class="stat-number"><?= $belum ?></div>
-                        <div class="stat-label">Belum Ditangani</div>
-                    </div>
-                    <div class="stat-card stat-done">
-                        <div class="stat-number"><?= $sudah ?></div>
-                        <div class="stat-label">Sudah Diperbaiki</div>
-                    </div>
-                </div>
+
+     <!-- Toggle Button (DILUAR sidebar) -->
+<button class="sidebar-toggle d-lg-none" id="sidebarToggle">
+    <i class="bi bi-chevron-right"></i>
+</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <!-- Statistik -->
+    <div class="sidebar-section">
+        <h6 class="sidebar-title">
+            <i class="bi bi-bar-chart me-2"></i>Statistik
+        </h6>
+        <div class="stats-container">
+            <div class="stat-card stat-total">
+                <div class="stat-number"><?= $total ?></div>
+                <div class="stat-label">Total Laporan</div>
             </div>
-            
+            <div class="stat-card stat-pending">
+                <div class="stat-number"><?= $belum ?></div>
+                <div class="stat-label">Belum Ditangani</div>
+            </div>
+            <div class="stat-card stat-done">
+                <div class="stat-number"><?= $sudah ?></div>
+                <div class="stat-label">Sudah Diperbaiki</div>
+            </div>
+        </div>
+    </div>
             <!-- Filter Status -->
 <div class="sidebar-section">
     <h6 class="sidebar-title d-flex justify-content-between align-items-center">

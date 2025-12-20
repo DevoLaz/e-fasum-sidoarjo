@@ -179,3 +179,43 @@ function showImage(src) {
         modal.show();
     }
 }
+
+
+// Sidebar Toggle
+document.addEventListener('DOMContentLoaded', function() {
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebarToggle');
+    
+    if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            
+            // Toggle classes
+            sidebar.classList.toggle('show');
+            this.classList.toggle('active');
+            
+            // Toggle icon
+            if (sidebar.classList.contains('show')) {
+                // Sidebar terbuka → panah ke kiri (tutup)
+                icon.classList.remove('bi-chevron-right');
+                icon.classList.add('bi-chevron-left');
+            } else {
+                // Sidebar tertutup → panah ke kanan (buka)
+                icon.classList.remove('bi-chevron-left');
+                icon.classList.add('bi-chevron-right');
+            }
+        });
+        
+        // Klik di luar sidebar untuk menutup (opsional)
+        document.addEventListener('click', function(e) {
+            if (window.innerWidth < 992) {
+                if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+                    sidebar.classList.remove('show');
+                    toggleBtn.classList.remove('active');
+                    toggleBtn.querySelector('i').classList.remove('bi-chevron-left');
+                    toggleBtn.querySelector('i').classList.add('bi-chevron-right');
+                }
+            }
+        });
+    }
+});
